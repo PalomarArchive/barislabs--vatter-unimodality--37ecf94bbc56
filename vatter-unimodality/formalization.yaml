@@ -1,0 +1,80 @@
+version: v0.4
+project:
+  name: Rank-unimodality of composition ideals in generalised subword order
+  description: For each finite list of positive integers, the counts of distinct generalised subwords
+    by total weight rise weakly to a peak and then fall weakly. The host may be empty. The fold
+    counts each distinct word once, irrespective of the number of embeddings.
+  authors:
+  - Baris Ari
+  responsible_maintainers:
+  - Baris Ari
+  license: MIT
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 06A07
+  - 05A20
+  - 05A05
+sources:
+- title: Rank-unimodality of composition ideals in generalised subword order
+  type: paper
+  id: https://hexagonmath.org/2612.05927v1
+  relationship: formalizes
+  note: For each finite list of positive integers, the counts of distinct generalised subwords by
+    total weight rise weakly to a peak and then fall weakly. The host may be empty. The fold counts
+    each distinct word once, irrespective of the number of embeddings.
+- title: Vincent Vatter, Conjecture 2.6
+  type: paper
+  id: https://dmtcs.episciences.org/en/articles/17543/download#page=7
+  relationship: background
+  note: The source question and its original formulation.
+related_formalizations:
+- id: https://github.com/barislabs/vatter-unimodality/tree/c80f5add42c1dacda49ad869366b3fa64190de61/lean
+  relationship: adapts
+  note: Port of the BarisLabs proof to Lean 4.36.0. The development includes the proof itself.
+status:
+  scope: For each finite list of positive integers, the counts of distinct generalised subwords
+    by total weight rise weakly to a peak and then fall weakly. The host may be empty. The fold
+    counts each distinct word once, irrespective of the number of embeddings.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6.2 Sol
+    - OpenAI GPT-6.3 Astra
+    framework: OpenAI Codex
+    tool_setup: Lean, Mathlib, scripted checks, separate development and review agents
+    cost:
+      wall_time: Not tracked across sessions
+      spend_usd: Not tracked
+      hardware: Local machine and hosted model inference
+    prompting_notes: Preserve the released theorem, port the proof to the supported toolchain and
+      compare the statement independently.
+  spend_usd: Not tracked
+  notes: Baris Ari directed this project through BarisLabs. OpenAI Codex agents developed the proof,
+    wrote Lean code and prepared the port. Model names describe the port and its review. No personal
+    human verification of the proof is claimed.
+fidelity:
+  divergences: The selected statements cover the claims described in scope. No priority claim or
+    assertion of human review is made.
+review:
+  status: AI-assisted internal review
+  reviewers:
+  - OpenAI Codex agents
+  notes: Independent AI review checked the published statement, the seven substantive port edits, the elaborated types and all seven VatterResult axiom reports. No human peer review claimed.
+alignment:
+  namespace: Vatter
+  statements:
+  - source: Rank-unimodality of composition ideals in generalised subword order
+    lean: Vatter.fold_rank_unimodal
+    module: Solution
+    status: proved
+    note: Vincent Vatter, Conjecture 2.6
+
